@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>9 Club Dashboard</title>
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0b0b0b;
+  color:white;
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px;
+  background:#111;
+}
+.header img{
+  height:40px;
+}
+.balance{
+  font-size:16px;
+  background:#222;
+  padding:5px 10px;
+  border-radius:6px;
+}
+.wallet-actions{
+  display:flex;
+  justify-content:space-around;
+  margin:15px 0;
+}
+.wallet-btn{
+  background:#1c1c1c;
+  padding:10px;
+  border-radius:10px;
+  width:40%;
+  text-align:center;
+}
+.wallet-btn img{
+  height:35px;
+}
+.games{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:15px;
+}
+.game-card{
+  background:#1a1a1a;
+  border-radius:12px;
+  text-align:center;
+  padding:15px;
+  cursor:pointer;
+}
+.game-card img{
+  height:70px;
+}
+.game-card h3{
+  margin-top:10px;
+  font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="assets/logo.png">
+  <div class="balance">Balance: <span id="balance">1000</span></div>
+</div>
+
+<div class="wallet-actions">
+  <div class="wallet-btn" onclick="deposit()">
+    <img src="assets/deposit.png"><br>
+    Deposit
+  </div>
+  <div class="wallet-btn" onclick="withdraw()">
+    <img src="assets/withdraw.png"><br>
+    Withdraw
+  </div>
+</div>
+
+<div class="games">
+  <div class="game-card" onclick="openGame('wingo.html')">
+    <img src="assets/wingo.png">
+    <h3>Wingo</h3>
+  </div>
+
+  <div class="game-card" onclick="openGame('aviator.html')">
+    <img src="assets/aviator.png">
+    <h3>Aviator</h3>
+  </div>
+
+  <div class="game-card" onclick="openGame('mines.html')">
+    <img src="assets/mines.png">
+    <h3>Mines</h3>
+  </div>
+</div>
+
+<script>
+let balance = 1000;
+document.getElementById("balance").innerText = balance;
+
+function deposit(){
+  let amt = prompt("Enter demo deposit amount:");
+  if(amt){
+    balance += parseInt(amt);
+    document.getElementById("balance").innerText = balance;
+    alert("Demo deposit added!");
+  }
+}
+
+function withdraw(){
+  let amt = prompt("Enter demo withdraw amount:");
+  if(amt && balance >= amt){
+    balance -= parseInt(amt);
+    document.getElementById("balance").innerText = balance;
+    alert("Withdraw request submitted (demo).");
+  } else {
+    alert("Insufficient balance!");
+  }
+}
+
+function openGame(page){
+  alert("Game page open: " + page);
+  // later: window.location = page;
+}
+</script>
+
+</body>
+</html>
